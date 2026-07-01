@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESIGLOGICS - Commandes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <i class="fa-solid fa-box"></i>
+    <span>ESIGLOGICS</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-btn"><i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span></a>
+    <a href="stocks.html" class="nav-btn"><i class="fa-solid fa-warehouse"></i> <span>Stocks</span></a>
+    <a href="agents.html" class="nav-btn"><i class="fa-solid fa-users-gear"></i> <span>Agents</span></a>
+    <a href="commandes.html" class="nav-btn active"><i class="fa-solid fa-clipboard-list"></i> <span>Commandes</span></a>
+    <a href="livraison.html" class="nav-btn"><i class="fa-solid fa-truck-fast"></i> <span>Livraison</span></a>
+    <a href="rapport.html" class="nav-btn"><i class="fa-solid fa-file-invoice"></i> <span>Rapport</span></a>
+    <a href="parametres.html" class="nav-btn"><i class="fa-solid fa-gear"></i> <span>Paramètres</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="index.html" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> <span>Déconnexion</span></a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main-wrapper">
+  <header class="topbar">
+    <h2 class="page-title">Suivi des Commandes</h2>
+    <div class="topbar-right">
+      <span class="notif-bell"><i class="fa-regular fa-bell"></i><span class="dot"></span></span>
+      <div class="admin-name">
+        <strong>Admin ESIG</strong>
+        <small>Super Admin</small>
+      </div>
+      <div class="avatar"><i class="fa-regular fa-user"></i></div>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- HEADER -->
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+      <h3 style="font-weight:600;">Suivi commandes</h3>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="badge" style="background:#f1f5f9; border:none; padding:8px 18px; cursor:pointer;" onclick="toast('Filtres')">Filtres</button>
+        <button class="badge" style="background:#f1f5f9; border:none; padding:8px 18px; cursor:pointer;" onclick="toast('Export')">Export</button>
+        <button onclick="ouvrirModal()" style="background:#0ea5e9; color:white; border:none; padding:8px 20px; border-radius:40px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:8px;">
+          <i class="fa-regular fa-plus"></i> Commander
+        </button>
+      </div>
+    </div>
+
+    <!-- COUNTERS -->
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:28px;">
+      <div style="background:#fef9c3; padding:14px; border-radius:16px; text-align:center;">
+        <div style="font-weight:700; font-size:1.5rem;" id="count-attente">5</div>
+        <div style="font-size:0.7rem; font-weight:600;">En attente</div>
+      </div>
+      <div style="background:#dbeafe; padding:14px; border-radius:16px; text-align:center;">
+        <div style="font-weight:700; font-size:1.5rem;" id="count-cours">3</div>
+        <div style="font-size:0.7rem; font-weight:600;">En cours</div>
+      </div>
+      <div style="background:#dcfce7; padding:14px; border-radius:16px; text-align:center;">
+        <div style="font-weight:700; font-size:1.5rem;" id="count-livree">120</div>
+        <div style="font-size:0.7rem; font-weight:600;">Livrées</div>
+      </div>
+      <div style="background:#f1f5f9; padding:14px; border-radius:16px; text-align:center;">
+        <div style="font-weight:700; font-size:1.5rem;">2</div>
+        <div style="font-size:0.7rem; font-weight:600;">Annulées</div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID Cmd</th><th>Client</th><th>Détails</th><th>Assigné à</th><th>Date</th><th>Statut</th><th>Action</th></tr></thead>
+        <tbody id="ordersTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL COMMANDE -->
+<div class="modal-overlay" id="commandeModal">
+  <div class="modal">
+    <h3><i class="fa-regular fa-plus-circle" style="color:#0ea5e9;"></i> Nouvelle commande</h3>
+    <p class="sub">Renseignez les informations de la commande à livrer</p>
+    <form id="commandeForm" onsubmit="event.preventDefault(); ajouterCommande();">
+      <div class="form-group">
+        <label for="cmd-client">Client</label>
+        <input id="cmd-client" type="text" placeholder="Nom du client" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cmd-produits">Produits</label>
+          <input id="cmd-produits" type="text" placeholder="Ex: 10x Vitale 0.5L" required>
+        </div>
+        <div class="form-group">
+          <label for="cmd-agent">Assigner à</label>
+          <select id="cmd-agent">
+            <option value="Non assigné">Non assigné</option>
+            <option value="AG-001">AG-001 - Kouassi Jean</option>
+            <option value="AG-002">AG-002 - Yao Amani</option>
+            <option value="AG-003">AG-003 - Digbeu Marc</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cmd-date">Date</label>
+          <input id="cmd-date" type="date" required>
+        </div>
+        <div class="form-group">
+          <label for="cmd-statut">Statut</label>
+          <select id="cmd-statut">
+            <option value="En attente">En attente</option>
+            <option value="En cours">En cours</option>
+            <option value="Livrée">Livrée</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="fermerModal()">Annuler</button>
+        <button type="submit" class="btn-submit"><i class="fa-regular fa-check" style="margin-right: 6px;"></i> Ajouter la commande</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="app.js"></script>
+
+<script>
+  // Fermer modal en cliquant à l'extérieur
+  document.getElementById('commandeModal').addEventListener('click', function(e) {
+    if (e.target === this) fermerModal();
+  });
+  
+  // Override renderOrders pour mettre à jour les compteurs
+  const originalRenderOrders = renderOrders;
+  renderOrders = function() {
+    originalRenderOrders();
+    updateCounters();
+  };
+</script>
+
+</body>
+</html>

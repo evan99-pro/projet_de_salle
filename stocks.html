@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESIGLOGICS - Stocks</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <i class="fa-solid fa-box"></i>
+    <span>ESIGLOGICS</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-btn"><i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span></a>
+    <a href="stocks.html" class="nav-btn active"><i class="fa-solid fa-warehouse"></i> <span>Stocks</span></a>
+    <a href="agents.html" class="nav-btn"><i class="fa-solid fa-users-gear"></i> <span>Agents</span></a>
+    <a href="commandes.html" class="nav-btn"><i class="fa-solid fa-clipboard-list"></i> <span>Commandes</span></a>
+    <a href="livraison.html" class="nav-btn"><i class="fa-solid fa-truck-fast"></i> <span>Livraison</span></a>
+    <a href="rapport.html" class="nav-btn"><i class="fa-solid fa-file-invoice"></i> <span>Rapport</span></a>
+    <a href="parametres.html" class="nav-btn"><i class="fa-solid fa-gear"></i> <span>Paramètres</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="index.html" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> <span>Déconnexion</span></a>
+  </div>
+</aside>
+
+<div class="main-wrapper">
+  <header class="topbar">
+    <h2 class="page-title">Gestion des Stocks</h2>
+    <div class="topbar-right">
+      <span class="notif-bell"><i class="fa-regular fa-bell"></i><span class="dot"></span></span>
+      <div class="admin-name">
+        <strong>Admin ESIG</strong>
+        <small>Super Admin</small>
+      </div>
+      <div class="avatar"><i class="fa-regular fa-user"></i></div>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="sub-tabs">
+      <button class="active" data-sub="stock-general">Stock général</button>
+      <button data-sub="stock-precis">Stock précis</button>
+    </div>
+
+    <div id="sub-stock-general" class="sub-content">
+      <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="stat-card"><div class="info"><h4>Total unités</h4><div class="value">15 400</div></div></div>
+        <div class="stat-card"><div class="info"><h4>Valeur totale</h4><div class="value">2.5M FCFA</div></div></div>
+        <div class="stat-card"><div class="info"><h4>Ruptures</h4><div class="value">0</div></div></div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-header"><h4>Mouvements récents</h4></div>
+        <ul style="padding:16px 24px; list-style:none;">
+          <li style="display:flex; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding:10px 0;">
+            <span><i class="fa-regular fa-circle-check" style="color:#22c55e;"></i> Réappro. Vitale 1.5L</span>
+            <span style="font-weight:600; color:#16a34a;">+500</span>
+          </li>
+          <li style="display:flex; justify-content:space-between; padding:10px 0;">
+            <span><i class="fa-regular fa-circle-check" style="color:#dc2626;"></i> Livraison agent #002</span>
+            <span style="font-weight:600; color:#dc2626;">-120</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="sub-stock-precis" class="sub-content hidden">
+      <div class="table-wrap">
+        <table><thead><tr><th>Produit</th><th>Catégorie</th><th>Entrepôt</th><th>Quantité</th><th>Statut</th></tr></thead><tbody id="stockTable"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="app.js"></script>
+
+<script>
+  document.querySelectorAll('.sub-tabs').forEach(tabGroup => {
+    tabGroup.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const parent = this.closest('.content');
+        const subId = this.dataset.sub;
+        tabGroup.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        parent.querySelectorAll('.sub-content').forEach(el => el.classList.add('hidden'));
+        const target = parent.querySelector(`#sub-${subId}`);
+        if (target) target.classList.remove('hidden');
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESIGLOGICS - Connexion</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+    body { background: #f1f5f9; height: 100vh; display: flex; align-items: center; justify-content: center; }
+    
+    .login-box {
+      background: white;
+      padding: 40px 36px;
+      border-radius: 36px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+      border: 1px solid #edf2f7;
+    }
+    .login-box .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0ea5e9;
+      margin-bottom: 6px;
+    }
+    .login-box .sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 28px; }
+    .login-box label { font-weight: 500; font-size: 0.85rem; color: #1e293b; display: block; margin-bottom: 4px; }
+    .login-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.15s;
+    }
+    .login-box input:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14,165,233,0.15); }
+    .login-btn {
+      background: #0ea5e9;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      margin-top: 6px;
+    }
+    .login-btn:hover { background: #0284c7; }
+    .login-error {
+      color: #dc2626;
+      background: #fee2e2;
+      padding: 10px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .login-error.show { display: block; }
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: #0f172a;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideIn 0.3s ease-out;
+      min-width: 260px;
+    }
+    .toast.success { background: #16a34a; }
+    .toast.error { background: #dc2626; }
+    .toast.warning { background: #f59e0b; }
+    .toast.info { background: #0ea5e9; }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  </style>
+</head>
+<body>
+
+<div class="login-box">
+  <div class="brand"><i class="fa-solid fa-box"></i> ESIGLOGICS</div>
+  <div class="sub">Espace administration · suivi colis</div>
+  <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+    <div id="login-error" class="login-error">Identifiants incorrects</div>
+    <label for="login-username">Identifiant</label>
+    <input id="login-username" type="text" placeholder="admin" value="admin">
+    <label for="login-password">Mot de passe</label>
+    <input id="login-password" type="password" placeholder="••••••••" value="admin123">
+    <button type="submit" class="login-btn"><i class="fa-regular fa-circle-check" style="margin-right: 8px;"></i>Se connecter</button>
+  </form>
+  <p style="text-align:center; margin-top: 28px; font-size:0.7rem; color:#94a3b8;">ESIGLOGICS © 2026</p>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  function toast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    const icons = { success: 'fa-circle-check', error: 'fa-circle-xmark', warning: 'fa-triangle-exclamation', info: 'fa-circle-info' };
+    el.innerHTML = `<i class="fa-regular ${icons[type] || icons.info}"></i> ${message}`;
+    container.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateX(100px)'; setTimeout(() => el.remove(), 300); }, 2800);
+  }
+
+  function handleLogin() {
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value.trim();
+    const errorDiv = document.getElementById('login-error');
+
+    if (username === 'admin' && password === 'admin123') {
+      errorDiv.classList.remove('show');
+      toast('Connexion réussie !', 'success');
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 500);
+    } else {
+      errorDiv.classList.add('show');
+      toast('Identifiants incorrects', 'error');
+    }
+  }
+</script>
+
+</body>
+</html>

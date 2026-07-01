@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESIGLOGICS - Rapports</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <i class="fa-solid fa-box"></i>
+    <span>ESIGLOGICS</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-btn"><i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span></a>
+    <a href="stocks.html" class="nav-btn"><i class="fa-solid fa-warehouse"></i> <span>Stocks</span></a>
+    <a href="agents.html" class="nav-btn"><i class="fa-solid fa-users-gear"></i> <span>Agents</span></a>
+    <a href="commandes.html" class="nav-btn"><i class="fa-solid fa-clipboard-list"></i> <span>Commandes</span></a>
+    <a href="livraison.html" class="nav-btn"><i class="fa-solid fa-truck-fast"></i> <span>Livraison</span></a>
+    <a href="rapport.html" class="nav-btn active"><i class="fa-solid fa-file-invoice"></i> <span>Rapport</span></a>
+    <a href="parametres.html" class="nav-btn"><i class="fa-solid fa-gear"></i> <span>Paramètres</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="index.html" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> <span>Déconnexion</span></a>
+  </div>
+</aside>
+
+<div class="main-wrapper">
+  <header class="topbar">
+    <h2 class="page-title">Rapports et Statistiques</h2>
+    <div class="topbar-right">
+      <span class="notif-bell"><i class="fa-regular fa-bell"></i><span class="dot"></span></span>
+      <div class="admin-name">
+        <strong>Admin ESIG</strong>
+        <small>Super Admin</small>
+      </div>
+      <div class="avatar"><i class="fa-regular fa-user"></i></div>
+    </div>
+  </header>
+
+  <div class="content">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:24px;">
+      <h3 style="font-weight:600;">Rapports</h3>
+      <button class="badge" style="background:#dc2626; color:white; border:none; padding:10px 24px; border-radius:40px; cursor:pointer;" onclick="toast('Export PDF')">
+        <i class="fa-regular fa-file-pdf"></i> Exporter
+      </button>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px;">
+      <div style="background:white; padding:20px; border-radius:20px; border:1px solid #edf2f7;">
+        <h4>Ventes</h4>
+        <div style="display:flex; justify-content:space-between; margin:8px 0;"><span style="color:#64748b;">Total CA</span><strong>4.5M FCFA</strong></div>
+        <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Volume</span><strong>45 000 unités</strong></div>
+        <div style="margin-top:12px;"><button style="background:transparent; border:none; color:#0ea5e9; font-weight:500; cursor:pointer;" onclick="toast('Téléchargement')">Télécharger</button></div>
+      </div>
+      <div style="background:white; padding:20px; border-radius:20px; border:1px solid #edf2f7;">
+        <h4>Performance livraison</h4>
+        <div style="display:flex; justify-content:space-between; margin:8px 0;"><span style="color:#64748b;">Taux réussite</span><strong style="color:#16a34a;">98%</strong></div>
+        <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Retard moyen</span><strong>5 min</strong></div>
+        <div style="margin-top:12px;"><button style="background:transparent; border:none; color:#0ea5e9; font-weight:500; cursor:pointer;" onclick="toast('Téléchargement')">Télécharger</button></div>
+      </div>
+      <div style="background:white; padding:20px; border-radius:20px; border:1px solid #edf2f7;">
+        <h4>Clients</h4>
+        <div style="display:flex; justify-content:space-between; margin:8px 0;"><span style="color:#64748b;">Nouveaux</span><strong>15</strong></div>
+        <div style="display:flex; justify-content:space-between;"><span style="color:#64748b;">Actifs</span><strong>142</strong></div>
+        <div style="margin-top:12px;"><button style="background:transparent; border:none; color:#0ea5e9; font-weight:500; cursor:pointer;" onclick="toast('Téléchargement')">Télécharger</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
